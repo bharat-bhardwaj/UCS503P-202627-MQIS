@@ -1,10 +1,5 @@
----
-hide:
-  - navigation
----
-
 <div align="left">
-  <img src="assets/tiet-logo.png" alt="TIET Logo" width="55" align="left" style="margin-right: 15px;">
+  <img src="assets/tiet-logo.svg" alt="TIET Logo" width="55" align="left" style="margin-right: 15px; filter: invert(19%) sepia(85%) saturate(4653%) hue-rotate(351deg) brightness(88%) contrast(103%);">
   <strong>UCS503: Software Engineering (Project)</strong><br>
   Thapar Institute of Engineering & Technology, Patiala · 2026–27 Odd Semester
 </div>
