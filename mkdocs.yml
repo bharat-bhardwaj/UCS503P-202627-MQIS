@@ -1,17 +1,12 @@
-site_name: "UCS503 : Software Engineering : Project Template"
-site_url: https://tiet-ucs503.github.io/ucs503p-202627odd-template
+site_name: "MQIS : Manufacturing Quality Intelligence System"
+site_url: https://bharat-bhardwaj.github.io/UCS503P-202627-MQIS/
 
 plugins:
 - search
-# - gen-files:
-#     scripts:
-#     - scripts/gen_ref_pages.py
 - literate-nav:
     nav_file: summary.md
 - section-index
 - git-revision-date-localized
-# - git-committers:
-#     repository: "tiet-unc512/tiet-unc512.github.io"
 - git-authors
 - mkdocstrings:
     handlers:
@@ -21,7 +16,6 @@ plugins:
           summary: true
           show_symbol_type_heading: true
           show_symbol_type_toc: true
-          # show_object_full_path: true
           show_root_full_path: true
           show_root_heading: true
           show_source: false
@@ -46,58 +40,57 @@ theme:
   logo: assets/tiet-logo.svg
   favicon: assets/favicon.png
 
-repo_url: https://github.com/tiet-ucs503/ucs503p-202627odd-template
-repo_name: ucs503p-202627odd-template
-copyright: "Copyright &copy; 2025 <a href='https://bvraghav.com/'>Raghav B. Venkataramaiyer</a> &lt;<code style='color:inherit; background:transparent'>bv.raghav</code>&gt;"
+repo_url: https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS
+repo_name: UCS503P-202627-MQIS
+copyright: "Copyright &copy; 2026 Bharat Bhardwaj, Asmita Khatri & Rishit — UCS503P TIET Patiala"
 extra:
   social:
-  - icon: fontawesome/brands/github
-    link: https://github.com/tiet-ucs503/ucs503p-202627odd-template
-    name: Git Repo for UCS503P Project Template
+    - icon: fontawesome/brands/github
+      link: https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS
+      name: Git Repo for UCS503P-202627-MQIS
 
 extra_css:
-  - assets/stylesheets/extra.css
-  - https://unpkg.com/katex@0/dist/katex.min.css
+- assets/stylesheets/extra.css
+- https://unpkg.com/katex@0/dist/katex.min.css
 
 extra_javascript:
 - https://unpkg.com/katex@0/dist/katex.min.js
 - javascript/arithmatex.js
 
 markdown_extensions:
-  - abbr
-  - md_in_html
-  - attr_list
-  - toc:
-      permalink: true
-  - footnotes
-  - pymdownx.arithmatex:
-      generic: true
-  - pymdownx.highlight:
-      anchor_linenums: true
-      line_spans: __span
-      pygments_lang_class: true
-  - pymdownx.inlinehilite:
-      custom_inline:
-        - name: math
-          class: arithmatex
-          format: !!python/object/apply:pymdownx.arithmatex.arithmatex_inline_format {which: generic}
-  - pymdownx.snippets
-  - pymdownx.superfences:
-      custom_fences:
-        - name: math
-          class: arithmatex
-          arithmatex: !!python/object/apply:pymdownx.arithmatex.arithmatex_fenced_format {which: generic}
-  - pymdownx.tabbed:
-      alternate_style: true
-  - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
-  - pymdownx.critic
-  - pymdownx.caret
-  - pymdownx.keys
-  - pymdownx.mark
-  - pymdownx.tilde
-  # - mkdocs-click
-  - toc:
-      toc_depth: 4
-  - sane_lists
+- abbr
+- md_in_html
+- attr_list
+- toc:
+    permalink: true
+- footnotes
+- pymdownx.arithmatex:
+    generic: true
+- pymdownx.highlight:
+    anchor_linenums: true
+    line_spans: __span
+    pygments_lang_class: true
+- pymdownx.inlinehilite:
+    custom_inline:
+      - name: math
+        class: arithmatex
+        format: !!python/object/apply:pymdownx.arithmatex.arithmatex_inline_format {which: generic}
+- pymdownx.snippets
+- pymdownx.superfences:
+    custom_fences:
+      - name: math
+        class: arithmatex
+        arithmatex: !!python/object/apply:pymdownx.arithmatex.arithmatex_fenced_format {which: generic}
+- pymdownx.tabbed:
+    alternate_style: true
+- pymdownx.emoji:
+    emoji_index: !!python/name:material.extensions.emoji.twemoji
+    emoji_generator: !!python/name:material.extensions.emoji.to_svg
+- pymdownx.critic
+- pymdownx.caret
+- pymdownx.keys
+- pymdownx.mark
+- pymdownx.tilde
+- toc:
+    toc_depth: 4
+- sane_lists
