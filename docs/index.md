@@ -1,40 +1,36 @@
-﻿![Tiet Logo](assets/tiet-logo.svg){ .tiet-logo }
+# Manufacturing Quality Intelligence System (MQIS)
 
-**UCS503: Software Engineering (Project)**  
-**TIET Patiala**
+**Course:** UCS503: Software Engineering (Project) — TIET Patiala  
 
-# The Sum Function in C++
+## Team Members
+* **Bharat Bhardwaj** (1024240013) — [Weekly Journal](../journals/1024240013-bharat/index.md)
+* **Asmita Khatri** (1024240014) — [Weekly Journal](../journals/1024240014-Asmita/)
+* **Rishit** (1024240030) — [Weekly Journal](../journals/1024240030-Rishit/)
 
-**Author(s)**:
+---
 
-`(RGB)` Raghav B. Venkataramaiyer `<bv.raghav -at-
-thapar -dot- edu>`
+## Project Overview
+Manufacturing Quality Intelligence System (MQIS) is an automated quality inspection and intelligence platform designed to detect manufacturing defects, log real-time analytics, and streamline quality assurance workflows.
 
-This project creates a sum function in c++ as a sample
-to illustrate how to compile a shared library and
-distribute it for use along with the binary.
+---
 
-## Installation
+## System Architecture & Diagrams
 
-``` shell
-make -C code
-```
+### Data Flow Diagrams (DFD)
+* **Level 0 DFD:** ![Level 0 DFD](dfd/level_0_daigram.png)
+* **Level 1 DFD:** ![Level 1 DFD](dfd/level_1_daigram.png)
+* **Level 2 DFD:** ![Level 2 DFD](dfd/level_2_daigram.png)
 
-This will create create a folder `dist` in `code`
-folder, with following contents
+### UML & Database Diagrams
+* **ER Diagram:** ![ER Diagram](MQIS_ER_diagram_.png)
+* **Use Case Diagram:** ![Use Case Diagram](use_case_diagram.jpeg)
+* **Activity Diagram:** ![Activity Diagram](activity%20diagram.png)
+* **Sequence Diagram:** ![Sequence Diagram](MQIS_sequence_diagram.png)
+* **Collaboration Diagram:** ![Collaboration Diagram](MQIS_collaboration_diagram.png)
+* **Deployment Diagram:** ![Deployment Diagram](MQIS_Deployment_diagram.png)
 
-```
-dist
- +-lib
- |  \-libbvr_math.so
- +-bin
-    \-run
-```
+---
 
-## Usage
-
-``` shell
-cd code
-export LD_LIBRARY_PATH=dist/lib
-./dist/bin/run
-```
+## Project Documentation & Schedule
+* [Project Presentation / Overview (PDF)](Manufacturing-Quality-Intelligence-System-MQIS%20(1)%20(1).pdf)
+* [Project Gantt Chart (XLSX)](MQIS_Gantt_Chart_final______.xlsx)
