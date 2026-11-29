@@ -10,7 +10,7 @@
 
 **An automated visual inspection, real-time defect analytics, and AI root-cause assistant platform for modern shop-floor quality assurance.**
 
-[Source Code](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS){ .md-button .md-button--primary }
+[Source Code](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS/tree/master/code){ .md-button .md-button--primary }
 [Weekly Journals](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS/tree/master/journals){ .md-button }
 [Project Proposal](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS/tree/master/project-proposal){ .md-button }
 
