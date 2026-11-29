@@ -1,4 +1,4 @@
-# MQIS Project Journal — Rishit — Week 11
+# MQIS Project Journal — Week 11
 
 ## Week 11: Completing the Full Analytics Panel
 
