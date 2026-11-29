@@ -1,6 +1,6 @@
 # Week 14 : Making the Code Safe to Run on a Server
 
-*Date: 28 Nov 2026*
+
 
 ## Problem
 Before deploying, I reviewed the app against what a hosted environment
