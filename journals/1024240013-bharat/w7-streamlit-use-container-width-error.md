@@ -1,6 +1,6 @@
 # Week 7 : Dashboard Crashing on `st.image(use_column_width=True)`
 
-*Date: 13 Sep 2026*
+
 
 ## Error
 ```
