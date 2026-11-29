@@ -1,4 +1,4 @@
-# MQIS Project Journal — Asmita — Week 9
+# MQIS Project Journal — Week 9
 
 ## Week 9: Implementing Question Answering for Free-Text Queries
 
