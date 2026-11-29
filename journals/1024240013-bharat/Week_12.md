@@ -1,4 +1,4 @@
-# MQIS Project Journal — Asmita — Week 12
+# MQIS Project Journal —  Week 12
 
 ## Week 12: End-to-End Integration with the Complete MQIS System
 
