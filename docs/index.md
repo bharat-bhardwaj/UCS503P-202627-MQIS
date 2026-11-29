@@ -63,9 +63,9 @@
 | **Analytics Dashboard & Documentation** | Asmita Khatri | `1024240014` | Computer Science & Engineering | [View Journal](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS/tree/master/journals/1024240014-Asmita) |
 | **Backend Integration & Quality Workflows** | Rishit | `1024240030` | Computer Science & Engineering | [View Journal](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS/tree/master/journals/1024240030-Rishit) |
 
-- **Course:** UCS503P — Software Engineering Project (Academic Year 2026–27 ODD)
-- **Institution:** Thapar Institute of Engineering & Technology (TIET), Patiala
-- **Repository:** [bharat-bhardwaj/UCS503P-202627-MQIS](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS)
+* **Course:** UCS503P — Software Engineering Project (Academic Year 2026–27 ODD)
+* **Institution:** Thapar Institute of Engineering & Technology (TIET), Patiala
+* **Repository:** [bharat-bhardwaj/UCS503P-202627-MQIS](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS)
 
 ---
 
@@ -113,8 +113,8 @@
 
 ## Formal Project Deliverables
 
-- **Project Overview Presentation:** [Download / View PDF](Manufacturing-Quality-Intelligence-System-MQIS%20(1)%20(1).pdf)
-- **Project Schedule & Milestones:** [Download Gantt Chart (.xlsx)](MQIS_Gantt_Chart_final______.xlsx)
-- **LaTeX Project Proposal:** [`project-proposal/`](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS/tree/master/project-proposal)
-- **Prototype Stage Report (MST):** [`project-report-prototype-stage/`](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS/tree/master/project-report-prototype-stage)
-- **Source Code:** [`code/`](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS/tree/master/code)
+* **Project Final Presentation:** [View / Download PDF](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS/blob/master/project-report-final/MQIS_Final_Project_Presentation.pdf)
+* **Project Schedule & Milestones (Gantt Chart):** [View / Download PDF](gantt_chart_/MQIS_Gantt_Chart_final_complete-v2.pdf)
+* **LaTeX Project Proposal:** [View `mqis_proposal_document_.tex`](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS/blob/master/project-proposal/mqis_proposal_document_.tex)
+* **Prototype Stage Report (MST):** [View / Download PDF](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS/blob/master/project-report-prototype-stage/MQIS_Prototype_Report__final__.pdf)
+* **Source Code:** [Open `code/` Directory](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS/tree/master/code)
