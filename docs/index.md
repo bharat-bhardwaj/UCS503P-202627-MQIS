@@ -13,6 +13,7 @@
 [Source Code](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS/tree/master/code){ .md-button .md-button--primary }
 [Weekly Journals](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS/tree/master/journals){ .md-button }
 [Project Proposal](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS/tree/master/project-proposal){ .md-button }
+[Final Project](https://github.com/bharat-bhardwaj/UCS503P-202627-MQIS/tree/master/project-report-final){ .md-button }
 
 ![Status](https://img.shields.io/badge/Status-Active_Prototype-success)
 ![Domain](https://img.shields.io/badge/Domain-Industrial_Quality_Assurance-blue)
