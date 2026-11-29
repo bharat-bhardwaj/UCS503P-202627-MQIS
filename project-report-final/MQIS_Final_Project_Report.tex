@@ -1,0 +1,677 @@
+\documentclass[11pt,a4paper,oneside]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.7cm,bottom=2.6cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{pdflscape}
+\usepackage{etoolbox}\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.misc}
+\usepackage[colorlinks=true,linkcolor=crimson,citecolor=crimson,urlcolor=crimson]{hyperref}
+
+\definecolor{navy}{HTML}{1B3350}
+\definecolor{crimson}{HTML}{B0233A}
+\definecolor{slate}{HTML}{5B6B7F}
+\definecolor{softblue}{HTML}{E6EDF6}
+\definecolor{softgrey}{HTML}{F4F6F9}
+\definecolor{softred}{HTML}{F8E4E8}
+\definecolor{softgreen}{HTML}{E4F3E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+\linespread{1.08}
+\setlist{itemsep=2pt,topsep=4pt}
+
+% ---------- headings ----------
+\titleformat{\chapter}[display]
+  {\normalfont}
+  {\flushright\color{crimson}\bfseries\large Chapter \thechapter}
+  {4pt}
+  {\titlerule[0.7pt]\vspace{10pt}\color{navy}\bfseries\fontsize{26}{30}\selectfont}
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont}{}{0pt}
+  {\titlerule[0.7pt]\vspace{10pt}\color{navy}\bfseries\fontsize{26}{30}\selectfont}
+\titlespacing*{\chapter}{0pt}{-6pt}{22pt}
+\titleformat{\section}{\normalfont\color{navy}\bfseries\Large}{\thesection}{0.6em}{}[{\color{black!12}\titlerule}]
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titleformat{\subsection}{\normalfont\color{navy}\bfseries\large}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+% ---------- header / footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{slate}\small\MakeUppercase{Manufacturing Quality Intelligence System}}
+\fancyhead[R]{\color{slate}\small UCS503P}
+\fancyfoot[C]{\color{slate}\small\thepage}
+\setlength{\headheight}{24pt}\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{black!15}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\color{slate}\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- captions / toc ----------
+\captionsetup{labelfont=bf,labelsep=period,font=small,skip=6pt}
+\renewcommand{\cftchapfont}{\bfseries\color{navy}}
+\renewcommand{\cftchappagefont}{\bfseries\color{navy}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchapleader}{\hfill}
+\setlength{\cftbeforechapskip}{8pt}
+\renewcommand{\cftfigpresnum}{}
+\setlength{\cftfignumwidth}{2.6em}
+\setlength{\cfttabnumwidth}{2.6em}
+
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,rulecolor=\color{black!15},
+  backgroundcolor=\color{softgrey},columns=fullflexible,xleftmargin=4pt,xrightmargin=4pt}
+
+\newcommand{\term}[1]{\texttt{#1}}
+\newcommand{\hl}[1]{\textbf{#1}}
+
+% test-case card
+\newcommand{\tcrow}[2]{{\color{navy}\bfseries\footnotesize #1} & {\small #2}\\ \hline}
+\newcommand{\testcase}[9]{%
+ \Needspace{11cm}
+ \begingroup\arrayrulecolor{black!18}\renewcommand{\arraystretch}{1.25}
+ \noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{\dimexpr\linewidth-3.1cm-6\tabcolsep-3\arrayrulewidth\relax}|}
+ \hline
+ \rowcolor{softblue}\multicolumn{2}{|l|}{\color{navy}\bfseries #1 \,---\, #2}\\ \hline
+ \rowcolor{softgrey}\tcrow{Module / type / priority}{#3}
+ \tcrow{Preconditions}{#4}
+ \tcrow{Test data}{#5}
+ \tcrow{Procedure}{#6}
+ \tcrow{Expected result}{#7}
+ \tcrow{Actual result}{#8}
+ \rowcolor{softgreen}\tcrow{Status}{\textbf{Pass}}
+ \tcrow{Evidence}{#9}
+ \end{tabular}\endgroup\vspace{10pt}}
+
+\begin{document}
+
+% =================== COVER ===================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{0.3cm}
+\includegraphics[width=4.6cm]{img/logo.png}\\[0.6cm]
+{\color{slate}\bfseries\large Department of Computer Science and Engineering}\\[0.5cm]
+{\color{black!15}\rule{\textwidth}{0.4pt}}\\[1.6cm]
+\begin{flushleft}
+{\color{crimson}\rule{1.8cm}{1.6pt}}\\[10pt]
+{\color{slate}\bfseries\large UCS503P \;|\; SOFTWARE ENGINEERING \;|\; 2026--2027 ODD}\\[18pt]
+{\color{navy}\bfseries\fontsize{34}{38}\selectfont Manufacturing Quality\\Intelligence System\\[2pt]\fontsize{24}{28}\selectfont (MQIS)}\\[14pt]
+{\color{crimson}\bfseries\Large Final Project Report}\\[12pt]
+{\color{slate}\small Real-time defect detection, live analytics and retrieval-augmented quality reporting using local language models}\\[1.6cm]
+\end{flushleft}
+{\color{black!15}\rule{\textwidth}{0.4pt}}\\[0.5cm]
+\begin{minipage}[t]{0.5\textwidth}\raggedright
+{\color{crimson}\bfseries PROJECT TEAM}\\[2pt]
+\textbf{Bharat Bhardwaj} \,|\, 1024240013\\
+\textbf{Rishit} \,|\, 1024240030\\
+\textbf{Asmita} \,|\, 1024240014\\[6pt]
+{\color{slate}\small 29 November 2026}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\raggedright
+{\color{crimson}\bfseries ACADEMIC DETAILS}\\[2pt]
+Course: UCS503P -- Software Engineering\\
+Supervisor: Dr Asif Jeelani\\
+Department: Computer Science and Engineering\\
+Thapar Institute of Engineering and Technology
+\end{minipage}
+\end{titlepage}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% =================== EXEC SUMMARY ===================
+\chapter*{Executive Summary}
+\addcontentsline{toc}{chapter}{Executive Summary}
+This project implements the \hl{Manufacturing Quality Intelligence System (MQIS)}, a web-based quality-control dashboard for small and mid-sized manufacturing lines. An operator selects a production line and triggers an inspection. The system compares the part image with a known-good reference, localises and classifies any defect (type, severity and confidence), logs every pass or reject event, and refreshes live per-line analytics. A retrieval-augmented generation (RAG) component embeds a factory knowledge base with MiniLM, stores it in ChromaDB, and uses a locally hosted LLaMA~3.2 model served through Ollama to draft grounded shift reports and answer quality questions without any cloud API.
+
+The prototype is written in Python with Streamlit, OpenCV, SQLite and ChromaDB, and is demonstrated on the metal-nut category of the MVTec AD dataset (defect types: bent, color, flip, scratch). In the functional test run recorded on 29 November 2026, all five test cases (one for each defect type and one for a good item) passed, and the dashboard statistics were consistent with their own arithmetic.
+
+This report states the problem, the dataset, the design, the frontend, the test evidence, the supplied design diagrams and the project timeline. It separates what is verified by the recorded evidence from what is described only in design diagrams or the proposal, and it lists the limits that remain before any production use.
+
+\clearpage
+% =================== CONTENTS ===================
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% =================== 1 INTRODUCTION ===================
+\chapter{Introduction}
+
+\section{Project overview}
+Many small and mid-sized factories still rely on people to inspect parts by eye. Inspectors tire, rejected parts are discarded without a record of where and when they failed, and shift summaries are written by hand long after the fact. MQIS closes that loop in one local application. It detects a defect, records the event, aggregates live statistics, and then explains the numbers with the help of a factory knowledge base and a local language model. It is a decision-support tool for operators and supervisors.
+
+\section{Objectives}
+The objectives set in the project proposal~\cite{proposal} (August 2026) and delivered in this report are:
+\begin{enumerate}
+  \item Build an end-to-end pipeline: image inspection $\rightarrow$ defect localisation and classification $\rightarrow$ event logging $\rightarrow$ live analytics $\rightarrow$ RAG-based reporting.
+  \item Use open, inspectable computer-vision techniques instead of proprietary cloud vision services, so each decision can be explained.
+  \item Run on laptop-class hardware, with a locally hosted LLM and no external API dependence.
+  \item Keep the data schema and analytics dataset-agnostic, so another defect category can be added with minimal change.
+  \item Document the design (UML and deployment views) and verify the working behaviour with recorded test cases.
+\end{enumerate}
+
+\section{Scope}
+The verified scope is the MQIS dashboard operating on the MVTec AD \emph{metal nut} images: line selection, inspection, annotated defect display, pass/reject logging, live statistics with line-status flags, and the defect-type chart. The design also specifies a defect log, a shift report and a question-answering assistant backed by RAG; these are described in Chapters~\ref{ch:design} and~\ref{ch:artifacts} and only partly exercised by the recorded tests (see Section~\ref{sec:limits}). Real factory deployment, live industrial-camera validation, authentication and role-based access control, multi-site operation, and production monitoring are outside the verified scope.
+
+% =================== 2 BACKGROUND ===================
+\chapter{Background and Related Work}
+
+\section{Reference-based visual inspection}
+Reference-based inspection compares a captured image with an image of a known-good part. The common pipeline converts both images to grayscale, applies a Gaussian blur to suppress sensor noise, computes the absolute difference, thresholds the result, and cleans the mask with morphological opening and closing. Contour extraction then yields bounding boxes, and a minimum-area filter discards spurious regions. These steps are implemented in OpenCV~\cite{opencv}. They are deterministic and explainable, which suits a factory setting where an operator must understand why a part was rejected.
+
+\section{Retrieval-augmented generation}
+Retrieval-augmented generation (RAG) grounds a language model's answer in passages retrieved from an external knowledge source~\cite{lewis2020}. In MQIS the knowledge source is a small set of factory documents (defect causes and maintenance notes). For a shift report or an operator question the system retrieves the most relevant chunks and places them in the prompt together with the current inspection statistics, so the generated text rests on both the live data and documented knowledge.
+
+\section{Embeddings, vector search and local LLMs}
+Sentence-transformer encoders map text to dense vectors for similarity search~\cite{reimers2019}. MQIS uses the compact MiniLM model~\cite{wang2020} to embed the knowledge base and queries, and ChromaDB~\cite{chroma} to store the vectors and return the top four chunks. Generation uses LLaMA~3.2~\cite{llama32} served by Ollama~\cite{ollama} through a local HTTP endpoint, so no inspection data leaves the machine.
+
+\section{MVTec AD dataset}
+MVTec AD is a real-world benchmark for industrial anomaly detection~\cite{bergmann2019,bergmann2021}. MQIS uses its \emph{metal nut} category as the demonstration dataset; Chapter~\ref{ch:dataset} describes it in detail. The system does not train or fine-tune a model on this dataset, and no benchmark score from the dataset's anomaly-detection literature is claimed here.
+
+% =================== 3 PROBLEM ===================
+\chapter{Problem Statement and Requirements}
+
+\section{Problem statement}
+Manufacturing lines in small and mid-sized facilities frequently rely on manual visual inspection to catch defective parts. This causes four concrete problems:
+\begin{itemize}
+  \item \hl{Inconsistency.} Human inspectors tire and miss defects, especially over long shifts.
+  \item \hl{No root-cause visibility.} A rejected part is simply discarded; nothing links the rejection to a line, a time window or a recurring failure pattern.
+  \item \hl{Delayed reporting.} Shift reports that summarise what failed and why are compiled manually, after the fact, which delays corrective action.
+  \item \hl{Siloed knowledge.} Experienced technicians know which defect signatures point to which causes (for example, a scratch pattern from a worn clamp), but this knowledge is not captured anywhere a system can use it.
+\end{itemize}
+As the number of lines and their throughput grow, even a short delay in noticing a systemic defect, such as a mis-calibrated press, produces a large batch of rejected output before anyone sees the pattern. The system therefore needs to detect and log defects consistently, show live per-line statistics, and explain recurring failures using stored factory knowledge.
+
+\section{Functional requirements}
+\begin{enumerate}
+  \item Let a user select a production line and trigger an inspection of the next item (camera or uploaded image).
+  \item Compare the item with a reference image, localise any defect region, and classify it by type, severity and confidence.
+  \item Display a clear PASS or REJECT result with an annotated image and defect details.
+  \item Persist every inspection (pass or reject) with timestamp, line, defect type, severity and confidence.
+  \item Show live statistics: items inspected, rejected, rejection rate, per-line status (Normal / Warning / Critical) and a defect-by-type breakdown.
+  \item Provide a defect log and let a supervisor clear the day's data.
+  \item Generate a grounded shift report from the day's statistics and retrieved factory knowledge.
+  \item Answer free-text quality questions using the same retrieval and generation path.
+\end{enumerate}
+
+\section{Quality and non-functional goals}
+\begin{itemize}
+  \item Run on standard laptop-class hardware, with no dedicated GPU needed for inspection.
+  \item Avoid proprietary cloud vision APIs; keep detection open and explainable.
+  \item Process data locally, including LLM inference.
+  \item Use a dataset-agnostic schema and analytics layer.
+  \item Keep each module (detector, database, analytics, RAG) independently testable.
+\end{itemize}
+
+\section{Evaluation criteria}
+The proposal set the following criteria. Section~\ref{sec:targets} reports the status of each.
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{3.6cm}Xp{3.4cm}@{}}
+\toprule
+\textbf{Criterion} & \textbf{Definition} & \textbf{Target}\\
+\midrule
+Mean Time-to-Log (MTTL) & Time from an inspection event to its appearance in the dashboard and database & $\le 2$ s per inspection\\
+Detection consistency & Share of known defective samples flagged as rejected & Measured on test batch\\
+Report latency & Time for the RAG pipeline to produce a full shift report & $< 30$ s locally\\
+Analytics correctness & Rejection rate and status flag against manual values & Match on fixed sample\\
+Usability & Peer feedback on clarity and report usefulness (1--5) & 3--5 testers\\
+Validation batch & Inspections across three simulated lines vs.\ tallied ground truth & $\ge 50$ inspections\\
+\bottomrule
+\end{tabularx}
+\caption{Evaluation criteria from the project proposal.}
+\end{table}
+
+% =================== 4 DATASET ===================
+\chapter{Dataset}\label{ch:dataset}
+
+\section{MVTec AD overview}
+MVTec AD contains 5{,}354 high-resolution colour images across 15 object and texture categories (10 objects and 5 textures). It provides defect-free training images and test images that are either defect-free or contain a labelled defect, with pixel-accurate ground-truth masks for the defective ones~\cite{bergmann2019}. The dataset is distributed under a Creative Commons Attribution-NonCommercial-ShareAlike licence, which suits this academic project.
+
+\section{The metal-nut category}
+MQIS uses one category, the metal nut, a four-lobed nut photographed from above on a dark background (Figure~\ref{fig:ui}). Table~\ref{tab:dataset} lists its composition as published with the dataset.
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Property} & \textbf{Value}\\
+\midrule
+Training images (defect-free) & 220\\
+Test images, good & 22\\
+Test images, defective & 93\\
+Test images, total & 115\\
+Defect groups & 4\\
+Annotated defect regions & 132\\
+Image side length (pixels) & 700\\
+\bottomrule
+\end{tabular}
+\caption{Metal-nut category of MVTec AD (Bergmann et al., 2019).}\label{tab:dataset}
+\end{table}
+
+\section{Defect types and severity mapping}
+The four defect types and the severity that MQIS assigns to each (as recorded in the test workbook) are shown in Table~\ref{tab:defects}.
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+\textbf{Defect} & \textbf{Severity} & \textbf{Description}\\
+\midrule
+\texttt{bent} & High & One of the nut's lobes is deformed or bent.\\
+\texttt{color} & Medium & Discolouration or staining on the surface.\\
+\texttt{flip} & Medium & The nut is turned over, so the opposite face is visible.\\
+\texttt{scratch} & Low & Surface scratch or abrasion.\\
+\bottomrule
+\end{tabularx}
+\caption{Defect types of the metal-nut category and their MQIS severity.}\label{tab:defects}
+\end{table}
+
+\section{How the dataset is used}
+\begin{itemize}
+  \item \hl{Reference image.} A known-good nut serves as the reference for differencing.
+  \item \hl{Item feed.} The \emph{Inspect Next Item} action presents the next nut image to the inspection module. Images can also be uploaded.
+  \item \hl{Labelled categories.} As specified in the proposal, defect classification is data-driven and uses the labelled categories of the dataset; no model is trained or fine-tuned.
+  \item \hl{Knowledge base.} A separate set of short factory documents (defect causes, maintenance notes) is embedded for RAG; it is not part of MVTec AD.
+\end{itemize}
+
+\section{Dataset limitations}
+\begin{itemize}
+  \item The test split is $93/115 \approx 80.9\%$ defective by construction. Rejection rates seen in a demonstration session (for example 58.6\% in Section~\ref{sec:session}) are therefore not a production yield figure.
+  \item One object category, captured under controlled lighting, does not represent variation across products, lighting or camera angles.
+  \item Because classification uses dataset labels instead of a learned model, the recorded tests show correct pipeline behaviour, not independent classification accuracy.
+\end{itemize}
+
+% =================== 5 DESIGN ===================
+\chapter{Solution Design}\label{ch:design}
+
+\section{Architecture and data flow}
+MQIS follows the 3-tier design set out in the proposal. The \hl{frontend} is a Streamlit~\cite{streamlit} dashboard. The \hl{backend} is a set of Python modules for inspection, analytics and RAG orchestration. The \hl{data layer} is SQLite for structured event logging and ChromaDB for the knowledge-base vectors. Figure~\ref{fig:flow} summarises the main path.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=8mm and 7mm,
+  box/.style={draw=navy!70,fill=softblue!70,rounded corners=2pt,align=center,font=\footnotesize,minimum width=2.7cm,minimum height=1.05cm,text width=2.6cm},
+  outbox/.style={box,draw=crimson!80,fill=softred},
+  arr/.style={-{Stealth[length=2mm]},navy!70}]
+ \node[box](a){Select line,\\trigger inspection};
+ \node[box,right=of a](b){Load image and\\reference};
+ \node[box,right=of b](c){Difference, threshold,\\contours};
+ \node[box,below=of c](d){Classify defect:\\type, severity,\\confidence};
+ \node[box,left=of d](e){Log event to\\SQLite};
+ \node[outbox,left=of e](f){PASS / REJECT\\on dashboard};
+ \node[box,below=of f](g){Live analytics:\\rates, status flags};
+ \node[box,right=of g](h){Embed query,\\retrieve top-4 chunks\\(ChromaDB)};
+ \node[box,right=of h](i){LLaMA 3.2 via Ollama\\(knowledge + stats)};
+ \node[outbox,below=of h](j){Shift report /\\answer};
+ \draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--(d);\draw[arr](d)--(e);\draw[arr](e)--(f);
+ \draw[arr](f)--(g);\draw[arr](g)--(h);\draw[arr](h)--(i);\draw[arr](i)|-(j);
+\end{tikzpicture}
+\caption{Implemented workflow, simplified from the design diagrams.}\label{fig:flow}
+\end{figure}
+
+\section{Inspection module}
+For each item the module (1)~converts the image and the reference to grayscale, (2)~applies a Gaussian blur, (3)~takes the absolute difference, (4)~thresholds it and applies morphological close and open to remove noise, (5)~extracts contours and keeps those above a minimum area, and (6)~classifies the defect by type with a severity and a confidence score. The result is a PASS or REJECT with an annotated image: a coloured bounding box labelled with defect, severity and confidence, for example \texttt{flip [medium] 88\%}. The original image and the defect crop are saved to local file storage, and the paths are stored with the result.
+
+\section{Event logging and data model}
+Every inspection is written to SQLite with its timestamp, line, user and status; each detected defect is written as a separate result row with severity, confidence, and the paths of the defect image and the localised region. The database holds ten tables: \term{user}, \term{inspection}, \term{defect\_result}, \term{defect\_type}, \term{production\_line}, \term{shift}, \term{analytics\_summary}, \term{rag\_report}, \term{knowledge\_base} and \term{line\_kb\_reference}. The entity-relationship diagram is in Figure~\ref{fig:er}.
+
+\section{Live analytics}
+The analytics service aggregates the log into per-line inspected and rejected counts, the rejection rate (rejected divided by inspected), a defect-type breakdown, hourly trends with the peak-failure hour, and a line-status flag (Normal, Warning or Critical). A line's status is recomputed after each inspection and shown on the dashboard with a coloured indicator.
+
+\section{RAG-based reporting}
+At start-up the factory knowledge documents are chunked, embedded with MiniLM and stored in ChromaDB. When a supervisor requests a shift report, the dashboard sends the production summary to the RAG system, which embeds the query, retrieves the top four chunks, and builds a prompt from the retrieved knowledge and the statistics. LLaMA~3.2 generates the report, and the dashboard displays it. A free-text question follows the same embed-retrieve-generate steps. Retrieval narrows the context, but the output is generated text and should be read as decision support.
+
+% =================== 6 IMPLEMENTATION ===================
+\chapter{Implementation and Frontend}
+
+\section{Technology stack}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{3.3cm}p{3.4cm}X@{}}
+\toprule
+\textbf{Layer} & \textbf{Technology} & \textbf{Role}\\
+\midrule
+Frontend & Streamlit & Inspection view, statistics, line status, charts, controls\\
+Computer vision & OpenCV, NumPy & Differencing, thresholding, contours, annotation\\
+Analytics & Pandas & Rejection rates, groupings, status flags\\
+Structured storage & SQLite (\texttt{mqis.db}) & Inspections, defects, lines, shifts, reports\\
+Vector store & ChromaDB & Knowledge-base embeddings and similarity search\\
+Embeddings & MiniLM (sentence-transformers) & Embed knowledge chunks and queries\\
+Local LLM & LLaMA 3.2 via Ollama & Shift reports and question answering\\
+File storage & Local file system & Reference, inspected and defect-crop images\\
+\bottomrule
+\end{tabularx}
+\caption{Technology stack.}
+\end{table}
+
+\section{Running the system locally}
+A typical local setup is shown below. File names follow the project structure described in the proposal (\texttt{app.py} as the entry point); check the repository for exact paths.
+\begin{lstlisting}
+python -m venv .venv
+# activate the environment, then:
+pip install -r requirements.txt
+ollama pull llama3.2
+ollama serve
+streamlit run app.py
+\end{lstlisting}
+The dashboard is then served by Streamlit on port 8501, and the RAG system reaches Ollama over HTTP on \texttt{localhost:11434}. Do not expose an unauthenticated Ollama endpoint to an untrusted network.
+
+\section{The Streamlit frontend}
+Figure~\ref{fig:ui} shows the dashboard during a demonstration session. It uses a dark theme and a sidebar for controls, with the inspection view and statistics in the main area.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{img/ui.png}
+\caption{MQIS Streamlit dashboard during an inspection: a rejected nut with an annotated \texttt{flip [medium] 88\%} defect box, today's statistics, line status and the defects-by-type chart.}\label{fig:ui}
+\end{figure}
+
+The visible elements are:
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{4.2cm}X@{}}
+\toprule
+\textbf{Element} & \textbf{Behaviour}\\
+\midrule
+\textit{Select Production Line} (sidebar) & Drop-down of lines (for example \texttt{Line\_1}, \texttt{Line\_2}); the next inspection is recorded against the selected line.\\
+\textit{Inspect Next Item} (sidebar) & Triggers an inspection of the next item.\\
+\textit{Clear All Data} (sidebar) & Resets the stored inspection data (a destructive action; see Chapter~\ref{ch:security}).\\
+Usage tip (sidebar) & Suggests running 20--30 inspections across lines before generating a report.\\
+Result banner & Red \textit{ITEM REJECTED -- defect detected} or green \textit{ITEM PASSED -- No defects detected}.\\
+Annotated image & The nut with a coloured box labelled by defect, severity and confidence; a caption repeats these details.\\
+\textit{Today's Statistics} & Three counters: Inspected, Rejected and Rejection Rate.\\
+\textit{Line Status} & One row per line with a coloured dot, counts, rate and the status flag (for example \textit{CRITICAL}).\\
+\textit{Defects by Type} & Bar chart of rejected items by defect type (bent, color, flip, scratch).\\
+\bottomrule
+\end{tabularx}
+\caption{Frontend elements visible in the dashboard screenshot.}
+\end{table}
+
+The captured screenshot shows the upper part of the page. The defect-log table, shift-report request and question-answering assistant appear in the design diagrams (Figures~\ref{fig:usecase}, \ref{fig:collab} and~\ref{fig:seq}) as supervisor and operator functions.
+
+\section{Deployment notes}
+The deployment diagram (Figure~\ref{fig:deploy}) describes a local factory edge server with the Streamlit app, SQLite, ChromaDB, local file storage and the Ollama runtime, and no external internet or cloud dependency. The test workbook records that the 29 November 2026 test run used the dashboard deployed on Streamlit Cloud and opened in Chrome. The two are different environments; Section~\ref{sec:limits} explains why this matters for the RAG components.
+
+% =================== 7 TESTING ===================
+\chapter{Testing and Results}
+
+\section{Test approach}
+The recorded test run is a manual, black-box functional test of the dashboard's inspection view. There is one test case for each defect type in the dataset (bent, color, flip, scratch) and one for a good nut, so every output class is covered once. For each case the tester selected \texttt{Line\_2}, noted the counters, pressed \textit{Inspect Next Item} until an item of the required class appeared, and checked the banner, the annotation, the caption, the line statistics and the defects-by-type chart. Screenshots were kept as evidence. The full case descriptions are in Section~\ref{sec:cases}.
+
+\section{Executed test cases and outcomes}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lXllll@{}}
+\toprule
+\textbf{ID} & \textbf{Scenario} & \textbf{Result shown} & \textbf{Severity} & \textbf{Conf.} & \textbf{Status}\\
+\midrule
+MQIS-DEFECT-001 & Bent nut rejected & \texttt{bent} & High & 91\% & Pass\\
+MQIS-DEFECT-002 & Flipped nut rejected & \texttt{flip} & Medium & 88\% & Pass\\
+MQIS-DEFECT-003 & Colour defect rejected & \texttt{color} & Medium & 85\% & Pass\\
+MQIS-DEFECT-004 & Scratch rejected & \texttt{scratch} & Low & 82\% & Pass\\
+MQIS-GOOD-001 & Good nut passed & none & none & -- & Pass\\
+\bottomrule
+\end{tabularx}
+\caption{Summary of the five executed test cases (29 November 2026, Chrome, deployed dashboard). All five passed.}\label{tab:results}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.32\linewidth}\centering\includegraphics[width=\linewidth]{img/ev1.png}\\{\scriptsize DEFECT-001 (bent)}\end{minipage}\hfill
+\begin{minipage}{0.32\linewidth}\centering\includegraphics[width=\linewidth]{img/ev2.png}\\{\scriptsize DEFECT-002 (flip)}\end{minipage}\hfill
+\begin{minipage}{0.32\linewidth}\centering\includegraphics[width=\linewidth]{img/ev3.png}\\{\scriptsize DEFECT-003 (color)}\end{minipage}\\[6pt]
+\begin{minipage}{0.32\linewidth}\centering\includegraphics[width=\linewidth]{img/ev4.png}\\{\scriptsize DEFECT-004 (scratch)}\end{minipage}\hspace{0.03\linewidth}
+\begin{minipage}{0.32\linewidth}\centering\includegraphics[width=\linewidth]{img/ev5.png}\\{\scriptsize GOOD-001 (passed)}\end{minipage}
+\caption{Evidence screenshots recorded for the five test cases.}\label{fig:evidence}
+\end{figure}
+
+The recorded counters rose consistently across the run: after the first rejection \texttt{Line\_2} showed 1 inspected and 1 rejected; the later cases showed 2/2 (colour), 4/3 (good nut), 5/4 (scratch) and 10/8 (flip), and each rejection raised the matching bar in the defects-by-type chart by one while the good nut changed no bar.
+
+\section{Dashboard results from a demonstration session}\label{sec:session}
+Figure~\ref{fig:ui} captures a session with 29 inspections across two lines. Table~\ref{tab:session} reproduces the displayed figures and the arithmetic check.
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+\textbf{Scope} & \textbf{Inspected} & \textbf{Rejected} & \textbf{Rate shown} & \textbf{Rejected / Inspected} & \textbf{Status}\\
+\midrule
+\texttt{Line\_1} & 7 & 5 & 71.4\% & 71.4\% & Critical\\
+\texttt{Line\_2} & 22 & 12 & 54.5\% & 54.5\% & Critical\\
+All lines & 29 & 17 & 58.6\% & 58.6\% & --\\
+\bottomrule
+\end{tabular}
+\caption{Statistics displayed in the dashboard screenshot. The line counts sum to the totals (7+22=29; 5+12=17) and each displayed rate equals rejected divided by inspected.}\label{tab:session}
+\end{table}
+The line-status thresholds are not stated in the supplied material, so the Critical flag is reported as displayed. These rates reflect the dataset's high share of defective test images (Section~4.5) and should not be read as production yield.
+
+\section{Status against the proposal's evaluation targets}\label{sec:targets}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{3.2cm}p{3.1cm}X@{}}
+\toprule
+\textbf{Criterion} & \textbf{Target} & \textbf{Status in this report}\\
+\midrule
+MTTL & $\le 2$ s & Not measured in the supplied records.\\
+Detection consistency & All known defect classes flagged & All four defect classes were rejected and the good item passed (5 of 5 cases); this is a one-sample-per-class check, not a statistical rate.\\
+Report latency & $< 30$ s & Not measured in the supplied records.\\
+Analytics correctness & Match manual values & Displayed rates match rejected/inspected for both lines and the total (Table~\ref{tab:session}); status-flag thresholds not documented here.\\
+Usability (1--5) & 3--5 peers & No peer-feedback scores supplied.\\
+Validation batch & $\ge 50$ inspections, 3 lines & The captured session shows 29 inspections over 2 lines; a 50-inspection batch is not evidenced.\\
+\bottomrule
+\end{tabularx}
+\caption{Evaluation criteria and what the supplied evidence supports.}
+\end{table}
+
+\section{Interpretation and limitations}\label{sec:limits}
+\begin{itemize}
+  \item The five cases show that every output class is detected, labelled and counted correctly in the inspection view. They are functional checks, not a statistically powered accuracy evaluation.
+  \item The recorded run exercised the inspection view, annotation, counters, line status and chart. The defect log, shift report and question answering were not part of the five recorded cases.
+  \item The recorded environment is Streamlit Cloud, while the deployment design relies on a local Ollama runtime. A cloud container normally cannot host a local LLaMA~3.2 service, so the local-LLM features should be verified on the local edge deployment before they are claimed as tested.
+  \item Confidence values are heuristic scores for display. The same defect type showed the same value in separate sessions (flip at 88\% in both Test~002 and the screenshot), so they should not be read as calibrated probabilities.
+  \item Detection thresholds were tuned on a limited sample; the prototype report noted an elevated false-positive rate under some lighting conditions, and the final report does not include a re-measurement.
+  \item Held-out accuracy, MTTL, report latency, usability scores and a larger validation batch remain to be measured.
+\end{itemize}
+
+% =================== 8 SECURITY ===================
+\chapter{Privacy, Security, and Operational Boundaries}\label{ch:security}
+
+The design keeps inspection images, the database, the vector store and LLM inference on the local machine, with no external internet or cloud dependency (Figure~\ref{fig:deploy}). The LLM endpoint is a loopback address. This reduces data exposure, but local processing is not a complete security guarantee.
+
+The class and ER diagrams define a \texttt{User} entity with a role and a password hash, and the use-case diagram separates a Line Operator from a Quality Supervisor. The dashboard screenshot shows no login screen, and the \textit{Clear All Data} button appears in the same sidebar as the inspection controls. Authentication and role-based access control are therefore treated as designed but not verified. Before production use the destructive clear action should be restricted to the supervisor role, uploaded files and secrets should be protected, retention and deletion rules should be set, and the Ollama endpoint should not be exposed to an untrusted network. Security review, load testing and monitoring have not been carried out.
+
+% =================== 9 ARTIFACTS ===================
+\chapter{Design Artifacts, Timeline, and Test Cases}\label{ch:artifacts}
+
+This chapter contains the six design diagrams supplied for the project, the planned project timeline, and the detailed test cases. The diagrams are reproduced without editing. Their consistency with the evidence is assessed in Table~\ref{tab:consistency}; the report does not assume that every depicted component has been verified.
+
+\section{UML and design diagrams}\label{sec:diagrams}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{img/usecase.jpg}
+\caption{Use-case diagram. Actors: Line Operator, Quality Supervisor and Local LLM Assistant.}\label{fig:usecase}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{img/er.png}
+\caption{Entity-relationship diagram.}\label{fig:er}
+\end{figure}
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio]{img/class.jpg}
+\caption{Class diagram.}\label{fig:class}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio]{img/sequence.png}
+\caption{Sequence diagram: inspection and shift-report flows.}\label{fig:seq}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio]{img/collab.png}
+\caption{Collaboration diagram: A = item inspection, B = shift report, C = supervisor actions.}\label{fig:collab}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio]{img/deploy.jpg}
+\caption{Deployment diagram: local factory edge server.}\label{fig:deploy}
+\end{figure}
+\end{landscape}
+
+\section{Diagram-to-evidence consistency review}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{2.5cm}XX@{}}
+\toprule
+\textbf{Diagram} & \textbf{Alignment finding} & \textbf{Report treatment}\\
+\midrule
+Use case & Operator functions (select line, trigger inspection, view result, live statistics) match the dashboard. Supervisor functions (defect log, clear data, shift report, questions) are shown only partly in the screenshot. & Operator functions treated as verified; supervisor and RAG functions as designed.\\
+Class & Includes \texttt{User} (login, logout, password hash). No login is visible in the UI. The dashboard method is \texttt{clearTodaysData()} but the button reads \textit{Clear All Data}. & Treat authentication as designed. Align the wording of the button, the method and the diagrams.\\
+ER & Eleven entities including shift, analytics summary and line--KB reference; consistent with the table list in the deployment diagram. & Retained as the data model.\\
+Sequence & Covers inspection and shift report; omits the defect-log and question-answering flows. & Retained; the collaboration diagram covers the rest.\\
+Collaboration & Adds scenario~C (defect log, clear data, question answering) and the start-up ingestion of knowledge documents. & Retained.\\
+Deployment & Shows a local edge server with Ollama and no cloud dependency, while the test run was recorded on Streamlit Cloud. Some labels are clipped in the original image. & Treated as the target deployment; verify RAG features locally.\\
+\bottomrule
+\end{tabularx}
+\caption{Consistency notes for the supplied design diagrams.}\label{tab:consistency}
+\end{table}
+
+\section{Project timeline}
+The project followed a 15-week schedule from 3 August to 15 November 2026, with three parallel workstreams and two milestones (Figure~\ref{fig:gantt}). Milestone~1 (working detection, integrated logging and functioning retrieval, end of week~6) is marked complete in the schedule workbook and was reported as achieved in the prototype-stage report~\cite{prototype} of 13 September 2026. The workbook marks all week 1--6 tasks as 100\% complete; the tasks from week~7 onward carry no progress mark in the supplied workbook, so they are drawn in the lighter shade as ``not marked complete''. The final test run on 29 November 2026 (Chapter~7) falls after the planned end date.
+\begin{figure}[p]
+\centering
+\includegraphics[height=0.86\textheight,keepaspectratio]{img/gantt.png}
+\caption{Project Gantt chart (15 weeks, 3 August--15 November 2026), drawn from the project schedule workbook. Dark bars are tasks marked 100\% complete; light bars carry no completion mark.}\label{fig:gantt}
+\end{figure}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}p{3.0cm}X@{}}
+\toprule
+\textbf{Team member} & \textbf{Role} & \textbf{Responsibility}\\
+\midrule
+Bharat Bhardwaj & Detection and integration & Vision/detection module, system integration, dataset preparation, detection-consistency evaluation.\\
+Rishit & Data and analytics & Database schema, analytics engine, Streamlit dashboard integration.\\
+Asmita & RAG and reporting & Knowledge base, embeddings, LLM integration, documentation and final report.\\
+\bottomrule
+\end{tabularx}
+\caption{Team roles from the proposal.}
+\end{table}
+
+\section{Implemented test cases}\label{sec:cases}
+The test suite has five cases, all executed manually on 29 November 2026 in Chrome against the deployed dashboard (\texttt{mqis-dashboard.streamlit.app}). Each case below gives the procedure, the expected result, the actual result and the evidence screenshot.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}Xrl@{}}
+\toprule
+\textbf{Category} & \textbf{Cases} & \textbf{Verification recorded}\\
+\midrule
+Defect detection and classification (bent, color, flip, scratch) & 4 & Manual execution; all passed\\
+Good-item pass-through & 1 & Manual execution; passed\\
+\textbf{Total} & \textbf{5} & \textbf{5 of 5 passed}\\
+\bottomrule
+\end{tabularx}
+\caption{Test suite at a glance.}
+\end{table}
+
+\testcase{MQIS-DEFECT-001}{Detect a bent nut and classify it as high severity}
+ {Inspection View | Positive | High}
+ {Dashboard is open and loaded. \texttt{Line\_2} is available in the production line list.}
+ {Line: \texttt{Line\_2}; defect: bent; severity: high.}
+ {1.~Open the dashboard. 2.~Select \texttt{Line\_2} in the sidebar. 3.~Note the current Inspected, Rejected and Rejection Rate values. 4.~Click \textit{Inspect Next Item} until a bent nut shows up. 5.~Check the result on screen, the statistics and the chart.}
+ {The nut is rejected. The ITEM REJECTED message appears and a box tagged \texttt{bent [high] 91\%} is drawn over the defect. The caption names BENT, high severity, 91\% confidence. \texttt{Line\_2} gains one inspected and one rejected item and its rate is recalculated. The bent bar rises by one.}
+ {Run on \texttt{Line\_2}. Banner: ``ITEM REJECTED -- 1 defect(s) detected''. Red box labelled \texttt{bent [high] 91\%}. Caption: BENT, high, 91\%. \texttt{Line\_2}: 1 inspected, 1 rejected (100.0\%). Defects by Type: bent = 1.}
+ {\includegraphics[width=5.2cm]{img/ev1.png}\newline\scriptsize Screenshot\_2026-11-29\_163048.png}
+
+\testcase{MQIS-DEFECT-002}{Detect a flipped nut and classify it as medium severity}
+ {Inspection View | Positive | High}
+ {Dashboard is open and loaded. \texttt{Line\_2} is available in the production line list.}
+ {Line: \texttt{Line\_2}; defect: flip; severity: medium.}
+ {1.~Open the dashboard. 2.~Select \texttt{Line\_2}. 3.~Note the current counters. 4.~Click \textit{Inspect Next Item} until a flipped nut shows up. 5.~Check the result, the statistics and the chart.}
+ {The nut is rejected. A box tagged \texttt{flip [medium] 88\%} is drawn over the defect. The caption names FLIP, medium severity, 88\% confidence. \texttt{Line\_2} gains one inspected and one rejected item. The flip bar rises by one.}
+ {Run on \texttt{Line\_2}. Banner: ``ITEM REJECTED -- 1 defect(s) detected''. Orange defect box (label cut off in the screenshot). Caption: FLIP, medium, 88\%. \texttt{Line\_2}: 10 inspected, 8 rejected (80.0\%). Defects by Type: flip = 1 (bent 2, color 2, scratch 3).}
+ {\includegraphics[width=5.2cm]{img/ev2.png}\newline\scriptsize Screenshot\_2026-11-29\_163201.png}
+
+\testcase{MQIS-DEFECT-003}{Detect a colour defect and classify it as medium severity}
+ {Inspection View | Positive | Medium}
+ {Dashboard is open and loaded. \texttt{Line\_2} is available in the production line list.}
+ {Line: \texttt{Line\_2}; defect: color; severity: medium.}
+ {1.~Open the dashboard. 2.~Select \texttt{Line\_2}. 3.~Note the current counters. 4.~Click \textit{Inspect Next Item} until a discoloured nut shows up. 5.~Check the result, the statistics and the chart.}
+ {The nut is rejected. A box tagged \texttt{color [medium] 85\%} is drawn over the discoloured area. The caption names COLOR, medium severity, 85\% confidence. \texttt{Line\_2} gains one inspected and one rejected item. The color bar rises by one.}
+ {Run on \texttt{Line\_2}. Banner: ``ITEM REJECTED -- 1 defect(s) detected''. Orange defect box (label cut off in the screenshot). Caption: COLOR, medium, 85\%. \texttt{Line\_2}: 2 inspected, 2 rejected (100.0\%). Defects by Type: bent = 1, color = 1.}
+ {\includegraphics[width=5.2cm]{img/ev3.png}\newline\scriptsize Screenshot\_2026-11-29\_163116.png}
+
+\testcase{MQIS-DEFECT-004}{Detect a scratch and classify it as low severity}
+ {Inspection View | Positive | Medium}
+ {Dashboard is open and loaded. \texttt{Line\_2} is available in the production line list.}
+ {Line: \texttt{Line\_2}; defect: scratch; severity: low.}
+ {1.~Open the dashboard. 2.~Select \texttt{Line\_2}. 3.~Note the current counters. 4.~Click \textit{Inspect Next Item} until a scratched nut shows up. 5.~Check the result, the statistics and the chart.}
+ {The nut is rejected. A box tagged \texttt{scratch [low] 82\%} is drawn over the defect. The caption names SCRATCH, low severity, 82\% confidence. \texttt{Line\_2} gains one inspected and one rejected item. The scratch bar rises by one.}
+ {Run on \texttt{Line\_2}. Banner: ``ITEM REJECTED -- 1 defect(s) detected''. Yellow defect box (label cut off in the screenshot). Caption: SCRATCH, low, 82\%. \texttt{Line\_2}: 5 inspected, 4 rejected (80.0\%). Defects by Type: scratch = 1 (bent 1, color 2).}
+ {\includegraphics[width=5.2cm]{img/ev4.png}\newline\scriptsize Screenshot\_2026-11-29\_163146.png}
+
+\testcase{MQIS-GOOD-001}{Pass a good nut with no defect}
+ {Inspection View | Positive | Medium}
+ {Dashboard is open and loaded. \texttt{Line\_2} is available in the production line list.}
+ {Line: \texttt{Line\_2}; defect: none; severity: none.}
+ {1.~Open the dashboard. 2.~Select \texttt{Line\_2}. 3.~Note the current counters. 4.~Click \textit{Inspect Next Item} until a good nut shows up. 5.~Check the result, the statistics and the chart.}
+ {The nut passes. A green ITEM PASSED -- No defects detected message appears and no box is drawn. \texttt{Line\_2} gains one inspected item but no rejection, and its rate is recalculated. No bar in Defects by Type changes.}
+ {Run on \texttt{Line\_2}. Green message ``ITEM PASSED -- No defects detected'', no defect box. \texttt{Line\_2}: 4 inspected, 3 rejected (75.0\%). Defects by Type unchanged (bent 1, color 2), with no bar for a good nut.}
+ {\includegraphics[width=5.2cm]{img/ev5.png}\newline\scriptsize Screenshot\_2026-11-29\_163133.png}
+
+% =================== 10 CONCLUSION ===================
+\chapter{Conclusion and Future Work}
+
+MQIS demonstrates an integrated pipeline from item inspection through defect localisation and classification, event logging and live analytics, with a design for grounded shift reports and question answering through a local RAG system. On the MVTec AD metal-nut images, the dashboard rejected items of all four defect types with the expected labels and severities, passed a good item, and kept its counters, rates and chart consistent in all five recorded test cases. The architecture is modular and local-first, uses open tools, and keeps data on the machine. The project is suitable for a supervised demonstration with the dataset; it is not yet substantiated as a production quality-control system.
+
+Priority follow-up work is to:
+\begin{itemize}
+  \item verify and record the defect log, shift report and question-answering features on the local edge deployment with Ollama, including report latency against the 30-second target;
+  \item measure mean time-to-log against the 2-second target and run the planned validation batch of at least 50 inspections over three lines against a manual ground truth;
+  \item evaluate detection on a held-out labelled set, re-tune thresholds, and consider an adaptive threshold for varying lighting;
+  \item replace the display-only confidence with a calibrated score, and document the status-flag thresholds;
+  \item add authentication and role-based access, and restrict \textit{Clear All Data} to supervisors;
+  \item align the diagrams with the implementation (button wording, deployment target) and collect usability feedback from peer testers.
+\end{itemize}
+
+% =================== BIBLIOGRAPHY ===================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{Bibliography}
+\bibitem{lewis2020} P. Lewis et al., ``Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,'' NeurIPS, 2020. \url{https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html}
+\bibitem{reimers2019} N. Reimers and I. Gurevych, ``Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks,'' EMNLP-IJCNLP, 2019. \url{https://aclanthology.org/D19-1410/}
+\bibitem{wang2020} W. Wang et al., ``MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers,'' NeurIPS, 2020. \url{https://arxiv.org/abs/2002.10957}
+\bibitem{bergmann2019} P. Bergmann, M. Fauser, D. Sattlegger and C. Steger, ``MVTec AD -- A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection,'' CVPR, 2019. \url{https://openaccess.thecvf.com/content_CVPR_2019/papers/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_CVPR_2019_paper.pdf}
+\bibitem{bergmann2021} P. Bergmann et al., ``The MVTec Anomaly Detection Dataset: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection,'' International Journal of Computer Vision, 129, 2021. doi:10.1007/s11263-020-01400-4.
+\bibitem{opencv} G. Bradski, ``The OpenCV Library,'' \emph{Dr. Dobb's Journal of Software Tools}, 2000. \url{https://opencv.org}
+\bibitem{chroma} Chroma, ``Chroma documentation.'' \url{https://docs.trychroma.com}
+\bibitem{ollama} Ollama, ``Ollama API documentation.'' \url{https://github.com/ollama/ollama/blob/main/docs/api.md}
+\bibitem{llama32} Meta AI, ``Llama 3.2 model family.'' \url{https://www.llama.com}
+\bibitem{streamlit} Streamlit, ``Streamlit documentation.'' \url{https://docs.streamlit.io}
+\bibitem{proposal} B. Bhardwaj, Rishit and Asmita, ``MQIS: A Real-Time Defect Detection and RAG-Based Quality Reporting Platform -- Project Proposal,'' UCS503, 16 August 2026.
+\bibitem{prototype} B. Bhardwaj, Rishit and Asmita, ``MQIS: Prototype-Stage Progress Report,'' UCS503, 13 September 2026.
+\end{thebibliography}
+
+\end{document}
