@@ -1,4 +1,4 @@
-# Week 17 : Choosing Where to Deploy an App That Depends on Local Ollama
+# Week 13 : Choosing Where to Deploy an App That Depends on Local Ollama
 
 *Date: 28 Nov 2026*
 
