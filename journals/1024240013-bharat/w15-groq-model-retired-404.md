@@ -1,4 +1,4 @@
-# Week 17 : AI Report Falling Back After Switching to Groq
+# Week 15 : AI Report Falling Back After Switching to Groq
 
 *Date: 28 Nov 2026*
 
