@@ -1,4 +1,4 @@
-# MQIS Project Journal — Asmita — Week 8
+# MQIS Project Journal — Week 8
 
 ## Week 8: Implementing End-to-End Shift-Report Generation
 
