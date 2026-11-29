@@ -1,0 +1,138 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primaryblue}{RGB}{24, 58, 102}
+\definecolor{slategray}{RGB}{90, 102, 118}
+\definecolor{lightbg}{RGB}{244, 247, 250}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    urlcolor=primaryblue
+}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \bfseries \color{primaryblue} Manufacturing Quality Intelligence System (MQIS):}\\[0.25cm]
+    {\Large \bfseries \color{primaryblue} Prototype-Stage Progress Report}\\[0.5cm]
+    {\large Bharat Bhardwaj \quad Rishit \quad Asmita}\\[0.2cm]
+    {\normalsize \color{slategray} September 13, 2026}\\[0.15cm]
+    {\normalsize Prototype-Stage Report for [UCS503]}\\
+    {\normalsize Thapar Institute of Engineering and Technology}
+\end{center}
+
+\vspace{0.3cm}
+\noindent\rule{\textwidth}{1pt}
+\vspace{0.2cm}
+
+\section*{1. Purpose of This Report}
+This report documents the current state of the Manufacturing Quality Intelligence System (MQIS) prototype, six weeks into the project timeline laid out in our proposal. It records what has been implemented and verified working end-to-end, what is partially working and still being refined, and what remains planned for the next phase. This is a checkpoint, not a final deliverable---some components described below are functional but not yet tuned for accuracy or robustness.
+
+\section*{2. Recap: What MQIS Is}
+MQIS is a defect-detection and quality-reporting pipeline for a manufacturing line. It compares captured part images against a known-good reference to detect and classify defects, logs every inspection to a database, computes live rejection analytics, and uses a locally-hosted LLM with retrieval-augmented generation (RAG) to answer questions and generate shift reports grounded in factory knowledge documents.
+
+\section*{3. Current Progress Summary}
+
+\subsection*{3.1 Working End-to-End}
+The following pipeline is implemented and runs successfully as a connected flow, not just as isolated modules:
+\begin{itemize}
+    \item An inspection can be triggered for a selected production line.
+    \item The vision module compares the captured image against a reference image using grayscale differencing, thresholding, and contour extraction, and returns a defect classification with a bounding box, severity, and confidence score.
+    \item Every inspection result (pass or reject) is written to the database with a timestamp, line ID, and defect metadata.
+    \item A knowledge base of factory notes has been embedded into a local vector store, and retrieval against that store returns relevant chunks for a given query.
+\end{itemize}
+This satisfies the Milestone 1 target from our original proposal: working detection, a logging pipeline, and functioning retrieval, all integrated rather than developed in isolation.
+
+\subsection*{3.2 Partially Working / In Progress}
+\begin{itemize}
+    \item \textbf{Detection accuracy:} The current thresholding parameters were tuned against an initial sample set and still produce an elevated false-positive rate on certain lighting conditions. Further calibration is planned (see Section 6).
+    \item \textbf{Live analytics dashboard:} Per-line rejection rates and status flags are implemented but not yet fully integrated into the main dashboard view.
+    \item \textbf{RAG report generation:} The retrieval step works correctly, but full natural-language shift-report generation (combining retrieved knowledge with live summary data into a coherent report) is still being wired into the pipeline end-to-end.
+\end{itemize}
+
+\subsection*{3.3 Not Yet Started}
+\begin{itemize}
+    \item Free-text question-answering interface for operators.
+    \item Full system integration testing across all modules simultaneously.
+    \item Final accuracy validation against a held-out test set.
+\end{itemize}
+
+\section*{4. System Architecture (As Built So Far)}
+The architecture matches the 3-tier design from our proposal:
+\begin{itemize}
+    \item \textbf{Frontend:} A Streamlit dashboard for triggering inspections and viewing results.
+    \item \textbf{Backend/logic:} Independent Python modules for detection, database logging, and RAG retrieval, integrated into a single application entry point.
+    \item \textbf{Data layer:} SQLite for event logging; a local persistent vector store for the factory knowledge base.
+\end{itemize}
+
+\section*{5. Current Prototype Screenshot}
+\begin{center}
+\framebox{\parbox{0.92\textwidth}{
+    \vspace{0.3cm}
+    \centering
+    \textbf{Metal Nut Manufacturing QA Dashboard (Prototype View)}\\[0.25cm]
+    \small
+    \begin{tabular}{p{0.28\textwidth} p{0.30\textwidth} p{0.28\textwidth}}
+        \toprule
+        \textbf{View 1: Inspection \& Stats} & \textbf{View 2: Inspection Log} & \textbf{View 3: AI Quality Assistant} \\
+        \midrule
+        \begin{itemize}
+            \item Production Line Selector
+            \item Inspection View (Bounding Box \& Confidence Score)
+            \item Today's Statistics (4 Inspected, 3 Rejected, 75.0\% Rate)
+            \item Line Status \& Defects by Type
+        \end{itemize} &
+        \begin{itemize}
+            \item Item Rejection Alert (FLIP, Scratch, Bent)
+            \item Tabular Inspection Log (Timestamp, Line, Defect Type, Severity, Confidence, Result)
+        \end{itemize} &
+        \begin{itemize}
+            \item Real-time Status Feed (PASSED / REJECTED)
+            \item Natural-language query prompt
+            \item Full Shift Report \& Ask Question triggers
+        \end{itemize} \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.2cm}
+}}
+\end{center}
+
+\section*{6. Planned Improvements}
+The following work is scoped for the remaining project weeks, building directly on the working prototype above rather than starting over:
+\begin{itemize}
+    \item \textbf{Accuracy improvements:} Re-tune differencing thresholds and contour area cutoffs against a larger labelled sample set to reduce false positives; evaluate whether an adaptive threshold (rather than a fixed value) is needed across varying lighting.
+    \item \textbf{Full analytics integration:} Connect the existing rejection-rate and status-flag computations directly into the live dashboard view.
+    \item \textbf{Complete RAG reporting:} Finish wiring retrieved knowledge and live summary data into full shift-report generation, and add the free-text question-answering interface.
+    \item \textbf{System-wide integration testing:} Run a fixed batch of inspections across all three simulated lines and validate rejection rates and reports against manually computed ground truth, as specified in our proposal's evaluation plan.
+\end{itemize}
+
+\section*{7. Status Against Original Timeline}
+Per our proposal's 15-week plan, Weeks 1--6 targeted working detection, an integrated logging pipeline, and functioning retrieval as Milestone 1---all three are in place. Weeks 7--11 (threshold tuning, full analytics, full RAG reporting, dashboard integration) are the immediate next steps and are already underway, as described in Section 3.2 above.
+
+\begin{center}
+\begin{tabular}{p{0.22\textwidth} p{0.48\textwidth} p{0.20\textwidth}}
+    \toprule
+    \rowcolor{lightbg}
+    \textbf{Timeline Phase} & \textbf{Target Deliverables} & \textbf{Current Status} \\
+    \midrule
+    Weeks 1--6 (Milestone 1) & Working detection, integrated logging pipeline, and functioning RAG retrieval & \textbf{Completed} \\
+    \addlinespace
+    Weeks 7--11 & Threshold tuning, full analytics, full RAG reporting, dashboard integration & \textbf{In Progress} \\
+    \addlinespace
+    Weeks 12--15 & System-wide integration testing and final validation against held-out test set & \textbf{Planned} \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\section*{8. Summary}
+The MQIS prototype currently demonstrates a working, integrated pipeline from image capture through defect detection, database logging, and knowledge retrieval. Accuracy tuning, full analytics integration, and complete RAG-based reporting are in active development and are on track with our original 15-week timeline. The next progress checkpoint will report on threshold tuning results, the fully integrated analytics dashboard, and end-to-end shift report generation.
+
+\end{document}
