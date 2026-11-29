@@ -1,4 +1,4 @@
-# MQIS Project Journal — Rishit — Week 10
+# MQIS Project Journal  — Week 10
 
 ## Week 10: Developing the Live Statistics Panel
 
