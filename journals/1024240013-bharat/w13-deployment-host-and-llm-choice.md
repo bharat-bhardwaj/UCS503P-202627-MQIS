@@ -1,6 +1,6 @@
 # Week 13 : Choosing Where to Deploy an App That Depends on Local Ollama
 
-*Date: 28 Nov 2026*
+
 
 ## Problem
 Our instructor asked us to deploy the project instead of only running it
